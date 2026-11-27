@@ -1,10 +1,23 @@
 import {curso, estudiantes} from "./datos.js";
 import {reporte} from "./calculos.js";
 
-var nuevo = Object.assign({}, estudiantes[0], { nombre: "Ana María" });
-var todos = estudiantes.concat([nuevo]);
+const nuevo = {
+    ...estudiantes[0],
+    nombre: "Ana María"
+};
 
-console.log("Curso: " + curso);
-for (var j = 0; j < todos.length; j++) {
-  console.log(reporte(todos[j]));
-}
+const todos = [...estudiantes, nuevo];
+
+const salida = document.getElementById("salida");
+
+salida.innerHTML += `<h2>Curso: ${curso}</h2>`;
+
+todos.forEach(estudiante => {
+    salida.innerHTML += `<p>${reporte(estudiante)}</p>`;
+});
+
+console.log(`Curso: ${curso}`);
+
+todos.forEach(estudiante => {
+    console.log(reporte(estudiante));
+});
